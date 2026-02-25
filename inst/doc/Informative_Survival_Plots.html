@@ -552,8 +552,6 @@ informative</h1>
 <li><a href="#comparisons" id="toc-comparisons">Comparisons</a>
 <ul>
 <li><a href="#base-package" id="toc-base-package">base package</a></li>
-<li><a href="#survmisc-package" id="toc-survmisc-package">survMisc
-package</a></li>
 </ul></li>
 </ul>
 </div>
@@ -655,11 +653,8 @@ a lot of space in the final plot.</p>
 </div>
 <div id="comparisons" class="section level1">
 <h1>Comparisons</h1>
-<p>Even though <a href="https://cran.r-project.org/package=survMisc"><code>survMisc</code></a>
-have returned on CRAN, I’ve appreciated survminer so much that I would
-not look anymore for other solutions. Check why: at the end I present
-survival curves that can be obtained with the usage of <code>base</code>
-package and <code>survMisc</code> package.</p>
+<p>For comparison, below are survival curves obtained with the
+<code>base</code> package.</p>
 <div id="base-package" class="section level3">
 <h3>base package</h3>
 <pre class="r"><code>plot(fit) # base</code></pre>
@@ -674,34 +669,9 @@ legend(100, .2, c(&quot;Ovarian Cancer&quot;, &quot;Breast Cancer&quot;),
 <p>I haven’t seen examples with risk table and adding legend isn’t so
 quick as in survminer. Moreover, there are no minor axis breaks
 lines.</p>
-</div>
-<div id="survmisc-package" class="section level3">
-<h3>survMisc package</h3>
-<pre class="r"><code># install.packages(&#39;survMisc&#39;)
-library(survMisc)
-survMisc:::autoplot.survfit(fit) # no customization</code></pre>
-<p><em>Why colours are not asigned to any group? Where is the legend?
-Why there is so much white space to the right?</em> (Those were
-questions for the version of survMisc where this was an issue.) Where is
-OX axis?</p>
-<pre class="r"><code>survMisc:::autoplot.survfit( # with some hard customization
-   fit,
-   type = &quot;fill&quot;,
-   pVal=TRUE
-) -&gt; fit.survMisc 
-fit.survMisc$table &lt;- fit.survMisc$table +
-   theme_minimal() + # theme(legend.position = &quot;top&quot;)
-   coord_cartesian(xlim = c(0,2000))
-fit.survMisc$plot &lt;- fit.survMisc$plot +
-   theme_minimal() + 
-   coord_cartesian(xlim = c(0,2000))
-survMisc:::print.tableAndPlot(fit.survMisc)</code></pre>
-<p>Where is risk table? Why I can’t pass <code>break.by.time</code> to
-have informative minor X axis breaks? Why the plot gets narrower when
-the legend in risk table gets wider and why I can’t do anything to
-workaround this?</p>
 <blockquote>
-<p>Never mind -&gt; <code>install.packages(&#39;survminer&#39;)</code></p>
+<p>The <code>survminer</code> package provides a much richer and more
+flexible interface for survival plots compared to base R graphics.</p>
 </blockquote>
 </div>
 </div>
